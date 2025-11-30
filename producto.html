@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto - BuildXpert</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-links">
+                        <a href="sobre-nosotros.html">Nosotros</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Contacto</a>
+                    </div>
+                    <div class="top-right">
+                        <span>📞 (33) 1234 5678</span>
+                        <a href="#" class="login-btn">Iniciar sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <a href="index.html" class="logo">
+                        <h1>BuildX<span>pert</span></h1>
+                    </a>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">INICIO</a></li>
+                        <li><a href="componentes.html">COMPONENTES</a></li>
+                        <li><a href="configurador.html" class="highlight">CONFIGURADOR PC</a></li>
+                        <li><a href="compatibilidad.html">COMPATIBILIDAD</a></li>
+                        <li><a href="presupuestos.html">PRESUPUESTOS</a></li>
+                    </ul>
+                    <div class="nav-right">
+                        <button class="search-btn">🔍 Buscar</button>
+                        <button class="cart-btn">🛒 <span id="cart-count">0</span></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="product-section">
+            <div class="container">
+                <div class="product-detail">
+                    <div class="product-images">
+                        <div class="product-image-main">
+                            <img id="main-product-image" src="assets/img/cpu1.jpg" alt="Producto">
+                        </div>
+                        <div class="product-thumbnails">
+                            <img src="assets/img/cpu1.jpg" alt="Vista 1" class="thumbnail active">
+                            <img src="assets/img/cpu1.jpg" alt="Vista 2" class="thumbnail">
+                            <img src="assets/img/cpu1.jpg" alt="Vista 3" class="thumbnail">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h1 id="product-name">Intel Core i7-13700K</h1>
+                        <div class="product-rating">
+                            ⭐⭐⭐⭐⭐ (128 reviews)
+                        </div>
+                        <div class="product-price">
+                            <span class="price-current" id="product-price">$8,999.00</span>
+                            <span class="price-old">$9,999.00</span>
+                        </div>
+                        <div class="product-badges">
+                            <span class="badge badge-stock">✅ EN STOCK</span>
+                            <span class="badge badge-shipping">🚚 ENVÍO GRATIS</span>
+                        </div>
+                        <div class="product-description">
+                            <h3>Descripción</h3>
+                            <p id="product-description">Procesador de alto rendimiento con 16 núcleos y 24 hilos, ideal para gaming y creación de contenido. Socket LGA1700, frecuencia base 3.4GHz, boost hasta 5.4GHz.</p>
+                        </div>
+                        <div class="product-specs">
+                            <h3>Especificaciones</h3>
+                            <ul id="product-specs">
+                                <li><strong>Socket:</strong> LGA1700</li>
+                                <li><strong>Núcleos:</strong> 16 (8P+8E)</li>
+                                <li><strong>Hilos:</strong> 24</li>
+                                <li><strong>Frecuencia:</strong> 3.4 - 5.4 GHz</li>
+                                <li><strong>TDP:</strong> 125W</li>
+                            </ul>
+                        </div>
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button onclick="decreaseQuantity()">-</button>
+                                <input type="number" id="quantity" value="1" min="1">
+                                <button onclick="increaseQuantity()">+</button>
+                            </div>
+                            <button class="btn-primary btn-add-cart" onclick="addToCartFromProduct()">🛒 AGREGAR AL CARRITO</button>
+                            <button class="btn-secondary" onclick="addToConfigFromProduct()">⚙️ AGREGAR A CONFIGURADOR</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Products -->
+                <div class="related-products">
+                    <h2>Productos Relacionados</h2>
+                    <div class="products-grid" id="related-products">
+                        <!-- Loaded by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BuildXpert</h3>
+                    <p>Tu aliado experto en configuración de PCs. Sistema inteligente que te ayuda a construir la computadora perfecta según tus necesidades.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="componentes.html">Componentes</a></li>
+                        <li><a href="categorias.html">Categorías</a></li>
+                        <li><a href="configurador.html">Configurador</a></li>
+                        <li><a href="compatibilidad.html">Compatibilidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Garantías</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>📞 (33) 1234 5678</li>
+                        <li>📧 contacto@buildxpert.com</li>
+                        <li>📍 Ciudad de México</li>
+                        <li>🕒 Lun - Vie: 9:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BuildXpert. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/image-config.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

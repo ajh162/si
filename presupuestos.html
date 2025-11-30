@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuestos - BuildXpert</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-links">
+                        <a href="sobre-nosotros.html">Nosotros</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Contacto</a>
+                    </div>
+                    <div class="top-right">
+                        <span>📞 (33) 1234 5678</span>
+                        <a href="#" class="login-btn">Iniciar sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <a href="index.html" class="logo">
+                        <h1>BuildX<span>pert</span></h1>
+                    </a>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">INICIO</a></li>
+                        <li><a href="componentes.html">COMPONENTES</a></li>
+                        <li><a href="configurador.html" class="highlight">CONFIGURADOR PC</a></li>
+                        <li><a href="compatibilidad.html">COMPATIBILIDAD</a></li>
+                        <li><a href="presupuestos.html" class="active">PRESUPUESTOS</a></li>
+                    </ul>
+                    <div class="nav-right">
+                        <button class="search-btn">🔍 Buscar</button>
+                        <button class="cart-btn">🛒 <span id="cart-count">0</span></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>Presupuestos Recomendados</h1>
+                <p>Configuraciones completas por rango de precio</p>
+            </div>
+        </div>
+
+        <section class="budgets-section">
+            <div class="container">
+                <!-- Budget Selector -->
+                <div class="budget-selector">
+                    <button class="budget-btn active" data-budget="basico">
+                        <span class="budget-range">$8,000 - $12,000</span>
+                        <span class="budget-name">BÁSICO</span>
+                    </button>
+                    <button class="budget-btn" data-budget="medio">
+                        <span class="budget-range">$15,000 - $25,000</span>
+                        <span class="budget-name">MEDIO</span>
+                    </button>
+                    <button class="budget-btn" data-budget="alto">
+                        <span class="budget-range">$30,000 - $45,000</span>
+                        <span class="budget-name">ALTO</span>
+                    </button>
+                    <button class="budget-btn" data-budget="premium">
+                        <span class="budget-range">$50,000+</span>
+                        <span class="budget-name">PREMIUM</span>
+                    </button>
+                </div>
+
+                <!-- Budget Configs -->
+                <div class="budget-configs">
+                    <!-- Básico -->
+                    <div class="budget-config active" id="budget-basico">
+                        <div class="budget-header">
+                            <h2>💰 Presupuesto Básico ($8,000 - $12,000)</h2>
+                            <p>Ideal para estudiantes, oficina y uso general</p>
+                        </div>
+                        <div class="config-variants">
+                            <div class="variant-card">
+                                <h3>PC Estudiante</h3>
+                                <div class="variant-specs">
+                                    <p><strong>CPU:</strong> Intel Core i3-12100</p>
+                                    <p><strong>GPU:</strong> Integrada UHD 730</p>
+                                    <p><strong>RAM:</strong> 8GB DDR4 3200MHz</p>
+                                    <p><strong>Storage:</strong> SSD 512GB NVMe</p>
+                                    <p><strong>Motherboard:</strong> B660M</p>
+                                    <p><strong>PSU:</strong> 450W 80+ Bronze</p>
+                                    <p><strong>Gabinete:</strong> ATX Básico</p>
+                                </div>
+                                <div class="variant-price">$9,499</div>
+                                <button class="btn-primary" onclick="loadBudgetConfig('estudiante-basico')">Usar Esta Configuración</button>
+                            </div>
+                            <div class="variant-card">
+                                <h3>PC Oficina</h3>
+                                <div class="variant-specs">
+                                    <p><strong>CPU:</strong> AMD Ryzen 5 5600G</p>
+                                    <p><strong>GPU:</strong> Integrada Vega</p>
+                                    <p><strong>RAM:</strong> 16GB DDR4 3200MHz</p>
+                                    <p><strong>Storage:</strong> SSD 512GB NVMe</p>
+                                    <p><strong>Motherboard:</strong> B550M</p>
+                                    <p><strong>PSU:</strong> 500W 80+ Bronze</p>
+                                    <p><strong>Gabinete:</strong> ATX Compacto</p>
+                                </div>
+                                <div class="variant-price">$11,999</div>
+                                <button class="btn-primary" onclick="loadBudgetConfig('oficina-basico')">Usar Esta Configuración</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medio -->
+                    <div class="budget-config" id="budget-medio">
+                        <div class="budget-header">
+                            <h2>💎 Presupuesto Medio ($15,000 - $25,000)</h2>
+                            <p>Gaming 1080p, programación y edición ligera</p>
+                        </div>
+                        <div class="config-variants">
+                            <div class="variant-card">
+                                <h3>PC Gaming 1080p</h3>
+                                <div class="variant-specs">
+                                    <p><strong>CPU:</strong> Intel Core i5-13400F</p>
+                                    <p><strong>GPU:</strong> NVIDIA RTX 4060</p>
+                                    <p><strong>RAM:</strong> 16GB DDR4 3600MHz</p>
+                                    <p><strong>Storage:</strong> SSD 1TB NVMe Gen4</p>
+                                    <p><strong>Motherboard:</strong> B760</p>
+                                    <p><strong>PSU:</strong> 650W 80+ Gold</p>
+                                    <p><strong>Gabinete:</strong> ATX RGB</p>
+                                </div>
+                                <div class="variant-price">$19,999</div>
+                                <button class="btn-primary" onclick="loadBudgetConfig('gaming-medio')">Usar Esta Configuración</button>
+                            </div>
+                            <div class="variant-card">
+                                <h3>PC Programación</h3>
+                                <div class="variant-specs">
+                                    <p><strong>CPU:</strong> AMD Ryzen 7 5700X</p>
+                                    <p><strong>GPU:</strong> AMD RX 6600</p>
+                                    <p><strong>RAM:</strong> 32GB DDR4 3600MHz</p>
+                                    <p><strong>Storage:</strong> SSD 1TB NVMe + 2TB HDD</p>
+                                    <p><strong>Motherboard:</strong> B550</p>
+                                    <p><strong>PSU:</strong> 650W 80+ Gold</p>
+                                    <p><strong>Gabinete:</strong> ATX Premium</p>
+                                </div>
+                                <div class="variant-price">$22,499</div>
+                                <button class="btn-primary" onclick="loadBudgetConfig('programacion-medio')">Usar Esta Configuración</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alto -->
+                    <div class="budget-config" id="budget-alto">
+                        <div class="budget-header">
+                            <h2>🔥 Presupuesto Alto ($30,000 - $45,000)</h2>
+                            <p>Gaming 1440p/4K, edición profesional, arquitectura</p>
+                        </div>
+                        <div class="config-variants">
+                            <div class="variant-card">
+                                <h3>PC Gaming 1440p</h3>
+                                <div class="variant-specs">
+                                    <p><strong>CPU:</strong> Intel Core i7-13700K</p>
+                                    <p><strong>GPU:</strong> NVIDIA RTX 4070 Ti</p>
+                                    <p><strong>RAM:</strong> 32GB DDR5 5600MHz</p>
+                                    <p><strong>Storage:</strong> SSD 2TB NVMe Gen4</p>
+                                    <p><strong>Motherboard:</strong> Z790</p>
+                                    <p><strong>PSU:</strong> 850W 80+ Gold</p>
+                                    <p><strong>Gabinete:</strong> ATX Premium RGB</p>
+                                </div>
+                                <div class="variant-price">$39,999</div>
+                                <button class="btn-primary" onclick="loadBudgetConfig('gaming-alto')">Usar Esta Configuración</button>
+                            </div>
+                            <div class="variant-card">
+                                <h3>PC Edición Video 4K</h3>
+                                <div class="variant-specs">
+                                    <p><strong>CPU:</strong> AMD Ryzen 9 7900X</p>
+                                    <p><strong>GPU:</strong> NVIDIA RTX 4070</p>
+                                    <p><strong>RAM:</strong> 64GB DDR5 5600MHz</p>
+                                    <p><strong>Storage:</strong> SSD 2TB NVMe Gen4 x2</p>
+                                    <p><strong>Motherboard:</strong> X670E</p>
+                                    <p><strong>PSU:</strong> 850W 80+ Platinum</p>
+                                    <p><strong>Gabinete:</strong> Full Tower</p>
+                                </div>
+                                <div class="variant-price">$44,999</div>
+                                <button class="btn-primary" onclick="loadBudgetConfig('edicion-alto')">Usar Esta Configuración</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Premium -->
+                    <div class="budget-config" id="budget-premium">
+                        <div class="budget-header">
+                            <h2>👑 Presupuesto Premium ($50,000+)</h2>
+                            <p>Sin límites - Gaming 4K, workstation profesional</p>
+                        </div>
+                        <div class="config-variants">
+                            <div class="variant-card">
+                                <h3>PC Gaming 4K Ultra</h3>
+                                <div class="variant-specs">
+                                    <p><strong>CPU:</strong> Intel Core i9-14900K</p>
+                                    <p><strong>GPU:</strong> NVIDIA RTX 4090</p>
+                                    <p><strong>RAM:</strong> 64GB DDR5 6400MHz</p>
+                                    <p><strong>Storage:</strong> SSD 4TB NVMe Gen5</p>
+                                    <p><strong>Motherboard:</strong> Z790 Maximus</p>
+                                    <p><strong>PSU:</strong> 1200W 80+ Platinum</p>
+                                    <p><strong>Gabinete:</strong> Premium RGB</p>
+                                </div>
+                                <div class="variant-price">$79,999</div>
+                                <button class="btn-primary" onclick="loadBudgetConfig('gaming-premium')">Usar Esta Configuración</button>
+                            </div>
+                            <div class="variant-card">
+                                <h3>Workstation Profesional</h3>
+                                <div class="variant-specs">
+                                    <p><strong>CPU:</strong> AMD Ryzen Threadripper 7960X</p>
+                                    <p><strong>GPU:</strong> NVIDIA RTX 4080</p>
+                                    <p><strong>RAM:</strong> 128GB DDR5 5600MHz</p>
+                                    <p><strong>Storage:</strong> SSD 4TB NVMe Gen5 x2</p>
+                                    <p><strong>Motherboard:</strong> TRX50</p>
+                                    <p><strong>PSU:</strong> 1000W 80+ Titanium</p>
+                                    <p><strong>Gabinete:</strong> Full Tower Workstation</p>
+                                </div>
+                                <div class="variant-price">$129,999</div>
+                                <button class="btn-primary" onclick="loadBudgetConfig('workstation-premium')">Usar Esta Configuración</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BuildXpert</h3>
+                    <p>Tu aliado experto en configuración de PCs. Sistema inteligente que te ayuda a construir la computadora perfecta según tus necesidades.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="componentes.html">Componentes</a></li>
+                        <li><a href="categorias.html">Categorías</a></li>
+                        <li><a href="configurador.html">Configurador</a></li>
+                        <li><a href="compatibilidad.html">Compatibilidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Garantías</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>📞 (33) 1234 5678</li>
+                        <li>📧 contacto@buildxpert.com</li>
+                        <li>📍 Ciudad de México</li>
+                        <li>🕒 Lun - Vie: 9:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BuildXpert. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurador de PC - BuildXpert</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-links">
+                        <a href="sobre-nosotros.html">Nosotros</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Contacto</a>
+                    </div>
+                    <div class="top-right">
+                        <span>📞 (33) 1234 5678</span>
+                        <a href="#" class="login-btn">Iniciar sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <a href="index.html" class="logo">
+                        <h1>BuildX<span>pert</span></h1>
+                    </a>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">INICIO</a></li>
+                        <li><a href="componentes.html">COMPONENTES</a></li>
+                        <li><a href="configurador.html" class="highlight active">CONFIGURADOR PC</a></li>
+                        <li><a href="compatibilidad.html">COMPATIBILIDAD</a></li>
+                        <li><a href="presupuestos.html">PRESUPUESTOS</a></li>
+                    </ul>
+                    <div class="nav-right">
+                        <button class="search-btn">🔍 Buscar</button>
+                        <button class="cart-btn">🛒 <span id="cart-count">0</span></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>Configurador Inteligente de PC</h1>
+                <p>Sistema experto que te guía paso a paso</p>
+            </div>
+        </div>
+
+        <section class="configurator-section">
+            <div class="container">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-step active" data-step="1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Uso</div>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Configuración</div>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Personalizar</div>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="4">
+                            <div class="step-number">4</div>
+                            <div class="step-label">Resumen</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Category Selection -->
+                <div class="step-content active" id="step1">
+                    <div class="step-header">
+                        <h2>PASO 1: ¿Para qué vas a usar la PC?</h2>
+                        <p>Selecciona la categoría que mejor describa tu uso principal</p>
+                    </div>
+                    <div class="category-selection">
+                        <button class="category-option" data-category="gaming">
+                            <div class="category-icon">🎮</div>
+                            <h3>GAMING</h3>
+                            <p>Juegos de alto rendimiento</p>
+                        </button>
+                        <button class="category-option" data-category="edicion">
+                            <div class="category-icon">🎬</div>
+                            <h3>EDICIÓN</h3>
+                            <p>Video y contenido</p>
+                        </button>
+                        <button class="category-option" data-category="programacion">
+                            <div class="category-icon">💻</div>
+                            <h3>PROGRAMACIÓN</h3>
+                            <p>Desarrollo de software</p>
+                        </button>
+                        <button class="category-option" data-category="arquitectura">
+                            <div class="category-icon">📐</div>
+                            <h3>ARQUITECTURA</h3>
+                            <p>Diseño 3D y CAD</p>
+                        </button>
+                        <button class="category-option" data-category="estudiante">
+                            <div class="category-icon">🎓</div>
+                            <h3>ESTUDIANTE</h3>
+                            <p>Tareas y estudio</p>
+                        </button>
+                        <button class="category-option" data-category="oficina">
+                            <div class="category-icon">💼</div>
+                            <h3>OFICINA</h3>
+                            <p>Productividad</p>
+                        </button>
+                        <button class="category-option" data-category="general">
+                            <div class="category-icon">🏠</div>
+                            <h3>USO GENERAL</h3>
+                            <p>Multimedia básico</p>
+                        </button>
+                        <button class="category-option" data-category="workstation">
+                            <div class="category-icon">🖥️</div>
+                            <h3>WORKSTATION</h3>
+                            <p>Profesional avanzado</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Auto Configuration -->
+                <div class="step-content" id="step2">
+                    <div class="step-header">
+                        <h2>PASO 2: Configuración Automática</h2>
+                        <p>Generando la mejor configuración para <span id="selected-category-name"></span></p>
+                    </div>
+                    <div class="auto-config-result">
+                        <div class="loading-spinner">
+                            <div class="spinner"></div>
+                            <p>Analizando componentes compatibles...</p>
+                        </div>
+                        <div class="config-display" style="display: none;">
+                            <h3>✅ Configuración Recomendada</h3>
+                            <div class="config-summary" id="auto-config-summary">
+                                <!-- Auto-generated config -->
+                            </div>
+                            <div class="config-actions">
+                                <button class="btn-secondary" onclick="goToStep(1)">← Cambiar Categoría</button>
+                                <button class="btn-primary" onclick="goToStep(3)">Personalizar →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Manual Customization -->
+                <div class="step-content" id="step3">
+                    <div class="step-header">
+                        <h2>PASO 3: Personaliza tu Configuración</h2>
+                        <p>Cambia los componentes según tus preferencias</p>
+                    </div>
+                    <div class="customization-panel">
+                        <div class="component-selector">
+                            <div class="component-group">
+                                <label>🔲 Procesador (CPU)</label>
+                                <select id="select-cpu" class="component-select" onchange="updateConfiguration()">
+                                    <option value="">Cargando...</option>
+                                </select>
+                            </div>
+                            <div class="component-group">
+                                <label>🔲 Tarjeta Gráfica (GPU)</label>
+                                <select id="select-gpu" class="component-select" onchange="updateConfiguration()">
+                                    <option value="">Cargando...</option>
+                                </select>
+                            </div>
+                            <div class="component-group">
+                                <label>🔲 Placa Madre (Motherboard)</label>
+                                <select id="select-motherboard" class="component-select" onchange="updateConfiguration()">
+                                    <option value="">Cargando...</option>
+                                </select>
+                            </div>
+                            <div class="component-group">
+                                <label>🔲 Memoria RAM</label>
+                                <select id="select-ram" class="component-select" onchange="updateConfiguration()">
+                                    <option value="">Cargando...</option>
+                                </select>
+                            </div>
+                            <div class="component-group">
+                                <label>🔲 Almacenamiento</label>
+                                <select id="select-storage" class="component-select" onchange="updateConfiguration()">
+                                    <option value="">Cargando...</option>
+                                </select>
+                            </div>
+                            <div class="component-group">
+                                <label>🔲 Fuente de Poder (PSU)</label>
+                                <select id="select-psu" class="component-select" onchange="updateConfiguration()">
+                                    <option value="">Cargando...</option>
+                                </select>
+                            </div>
+                            <div class="component-group">
+                                <label>🔲 Gabinete</label>
+                                <select id="select-case" class="component-select" onchange="updateConfiguration()">
+                                    <option value="">Cargando...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="config-sidebar">
+                            <div class="price-summary">
+                                <h3>Resumen de Precio</h3>
+                                <div class="price-breakdown" id="price-breakdown">
+                                    <!-- Dynamic price breakdown -->
+                                </div>
+                                <div class="total-price">
+                                    <span>TOTAL:</span>
+                                    <span class="price" id="total-price">$0.00</span>
+                                </div>
+                            </div>
+                            <div class="compatibility-check">
+                                <h3>Estado de Compatibilidad</h3>
+                                <div id="compatibility-status">
+                                    <p>✅ Todos los componentes son compatibles</p>
+                                </div>
+                            </div>
+                            <button class="btn-primary btn-block" onclick="goToStep(4)">Ver Resumen Final →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Final Summary -->
+                <div class="step-content" id="step4">
+                    <div class="step-header">
+                        <h2>PASO 4: Resumen Final</h2>
+                        <p>Tu configuración está lista</p>
+                    </div>
+                    <div class="final-summary">
+                        <div class="summary-content">
+                            <div class="config-card">
+                                <h3>📦 Tu Configuración</h3>
+                                <div id="final-config-list">
+                                    <!-- Final configuration list -->
+                                </div>
+                            </div>
+                            <div class="summary-sidebar">
+                                <div class="price-card">
+                                    <h3>Precio Total</h3>
+                                    <div class="final-price" id="final-total-price">$0.00</div>
+                                    <p class="price-note">IVA incluido</p>
+                                </div>
+                                <div class="compatibility-final">
+                                    <h4>Compatibilidad</h4>
+                                    <div id="final-compatibility-status">
+                                        <!-- Compatibility check -->
+                                    </div>
+                                </div>
+                                <div class="action-buttons">
+                                    <button class="btn-primary btn-block" onclick="addToCart()">🛒 Agregar al Carrito</button>
+                                    <button class="btn-secondary btn-block" onclick="saveConfiguration()">💾 Guardar Configuración</button>
+                                    <button class="btn-secondary btn-block" onclick="shareConfiguration()">📤 Compartir</button>
+                                    <button class="btn-outline btn-block" onclick="goToStep(3)">← Modificar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BuildXpert</h3>
+                    <p>Tu aliado experto en configuración de PCs. Sistema inteligente que te ayuda a construir la computadora perfecta según tus necesidades.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="componentes.html">Componentes</a></li>
+                        <li><a href="categorias.html">Categorías</a></li>
+                        <li><a href="configurador.html">Configurador</a></li>
+                        <li><a href="compatibilidad.html">Compatibilidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Garantías</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>📞 (33) 1234 5678</li>
+                        <li>📧 contacto@buildxpert.com</li>
+                        <li>📍 Ciudad de México</li>
+                        <li>🕒 Lun - Vie: 9:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BuildXpert. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/image-config.js"></script>
+    <script src="assets/js/configurador.js"></script>
+</body>
+</html>

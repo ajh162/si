@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Compatibilidad - BuildXpert</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-links">
+                        <a href="sobre-nosotros.html">Nosotros</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Contacto</a>
+                    </div>
+                    <div class="top-right">
+                        <span>📞 (33) 1234 5678</span>
+                        <a href="#" class="login-btn">Iniciar sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <a href="index.html" class="logo">
+                        <h1>BuildX<span>pert</span></h1>
+                    </a>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">INICIO</a></li>
+                        <li><a href="componentes.html">COMPONENTES</a></li>
+                        <li><a href="configurador.html" class="highlight">CONFIGURADOR PC</a></li>
+                        <li><a href="compatibilidad.html" class="active">COMPATIBILIDAD</a></li>
+                        <li><a href="presupuestos.html">PRESUPUESTOS</a></li>
+                    </ul>
+                    <div class="nav-right">
+                        <button class="search-btn">🔍 Buscar</button>
+                        <button class="cart-btn">🛒 <span id="cart-count">0</span></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>Verificador de Compatibilidad</h1>
+                <p>Asegúrate de que tus componentes funcionen juntos</p>
+            </div>
+        </div>
+
+        <section class="compatibility-section">
+            <div class="container">
+                <div class="compatibility-checker">
+                    <div class="checker-form">
+                        <h2>Selecciona tus Componentes</h2>
+                        <div class="component-group">
+                            <label>🔲 Procesador (CPU)</label>
+                            <select id="compat-cpu" class="component-select" onchange="checkCompatibility()">
+                                <option value="">-- Selecciona un CPU --</option>
+                            </select>
+                        </div>
+                        <div class="component-group">
+                            <label>🔲 Placa Madre (Motherboard)</label>
+                            <select id="compat-motherboard" class="component-select" onchange="checkCompatibility()">
+                                <option value="">-- Selecciona un Motherboard --</option>
+                            </select>
+                        </div>
+                        <div class="component-group">
+                            <label>🔲 Memoria RAM</label>
+                            <select id="compat-ram" class="component-select" onchange="checkCompatibility()">
+                                <option value="">-- Selecciona RAM --</option>
+                            </select>
+                        </div>
+                        <div class="component-group">
+                            <label>🔲 Tarjeta Gráfica (GPU)</label>
+                            <select id="compat-gpu" class="component-select" onchange="checkCompatibility()">
+                                <option value="">-- Selecciona una GPU --</option>
+                            </select>
+                        </div>
+                        <div class="component-group">
+                            <label>🔲 Fuente de Poder (PSU)</label>
+                            <select id="compat-psu" class="component-select" onchange="checkCompatibility()">
+                                <option value="">-- Selecciona una PSU --</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary btn-block" onclick="checkCompatibility()">🔍 Verificar Compatibilidad</button>
+                    </div>
+
+                    <div class="checker-results">
+                        <h2>Resultados de Compatibilidad</h2>
+                        <div id="compatibility-results" class="results-container">
+                            <div class="empty-state">
+                                <p>🔧 Selecciona componentes para verificar su compatibilidad</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Section -->
+                <div class="compatibility-info">
+                    <h2>¿Cómo funciona la verificación?</h2>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon">🔌</div>
+                            <h3>Socket del CPU</h3>
+                            <p>Verificamos que el socket del procesador coincida con el de la placa madre (LGA1700, AM5, etc.)</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">💾</div>
+                            <h3>Tipo de RAM</h3>
+                            <p>Comprobamos que el tipo de RAM (DDR4/DDR5) sea compatible con la motherboard</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">⚡</div>
+                            <h3>Consumo de Energía</h3>
+                            <p>Calculamos que la fuente de poder tenga suficiente potencia para todos los componentes</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">🎮</div>
+                            <h3>Espacio y Tamaño</h3>
+                            <p>Verificamos que la GPU y otros componentes encajen en el gabinete seleccionado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common Issues -->
+                <div class="common-issues">
+                    <h2>Problemas Comunes de Compatibilidad</h2>
+                    <div class="issues-list">
+                        <div class="issue-item">
+                            <h4>❌ Socket no compatible</h4>
+                            <p>El CPU Intel LGA1700 no funciona con motherboards AM5 (AMD). Asegúrate de que el socket coincida.</p>
+                        </div>
+                        <div class="issue-item">
+                            <h4>❌ RAM incompatible</h4>
+                            <p>No puedes usar RAM DDR4 en una motherboard que solo soporta DDR5. Verifica las especificaciones.</p>
+                        </div>
+                        <div class="issue-item">
+                            <h4>❌ Fuente insuficiente</h4>
+                            <p>Una RTX 4090 necesita al menos 850W. Calcula el consumo total de tu sistema.</p>
+                        </div>
+                        <div class="issue-item">
+                            <h4>❌ BIOS desactualizado</h4>
+                            <p>CPUs nuevos pueden necesitar actualización de BIOS en motherboards antiguas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BuildXpert</h3>
+                    <p>Tu aliado experto en configuración de PCs. Sistema inteligente que te ayuda a construir la computadora perfecta según tus necesidades.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="componentes.html">Componentes</a></li>
+                        <li><a href="categorias.html">Categorías</a></li>
+                        <li><a href="configurador.html">Configurador</a></li>
+                        <li><a href="compatibilidad.html">Compatibilidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Garantías</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>📞 (33) 1234 5678</li>
+                        <li>📧 contacto@buildxpert.com</li>
+                        <li>📍 Ciudad de México</li>
+                        <li>🕒 Lun - Vie: 9:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BuildXpert. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/compatibilidad.js"></script>
+</body>
+</html>

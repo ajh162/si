@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Componentes - BuildXpert</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-links">
+                        <a href="sobre-nosotros.html">Nosotros</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Contacto</a>
+                    </div>
+                    <div class="top-right">
+                        <span>📞 (33) 1234 5678</span>
+                        <a href="#" class="login-btn">Iniciar sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <a href="index.html" class="logo">
+                        <h1>BuildX<span>pert</span></h1>
+                    </a>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">INICIO</a></li>
+                        <li><a href="componentes.html" class="active">COMPONENTES</a></li>
+                        <li><a href="configurador.html" class="highlight">CONFIGURADOR PC</a></li>
+                        <li><a href="compatibilidad.html">COMPATIBILIDAD</a></li>
+                        <li><a href="presupuestos.html">PRESUPUESTOS</a></li>
+                    </ul>
+                    <div class="nav-right">
+                        <button class="search-btn">🔍 Buscar</button>
+                        <button class="cart-btn">🛒 <span id="cart-count">0</span></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>Catálogo de Componentes</h1>
+                <p>Todos los componentes para armar tu PC perfecta</p>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <section class="filters-section">
+            <div class="container">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">TODOS</button>
+                    <button class="filter-btn" data-filter="cpu-intel">CPU Intel</button>
+                    <button class="filter-btn" data-filter="cpu-amd">CPU AMD</button>
+                    <button class="filter-btn" data-filter="gpu">GPU</button>
+                    <button class="filter-btn" data-filter="motherboard">Motherboards</button>
+                    <button class="filter-btn" data-filter="ram">RAM</button>
+                    <button class="filter-btn" data-filter="storage">Almacenamiento</button>
+                    <button class="filter-btn" data-filter="psu">Fuentes</button>
+                    <button class="filter-btn" data-filter="case">Gabinetes</button>
+                    <button class="filter-btn" data-filter="monitor">Monitores</button>
+                    <button class="filter-btn" data-filter="peripherals">Periféricos</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section class="products-section">
+            <div class="container">
+                <div class="products-grid" id="all-products">
+                    <!-- Products loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BuildX<span>pert</span></h3>
+                    <p>Tu aliado experto en configuración de PCs. Sistema inteligente que te ayuda a construir la computadora perfecta según tus necesidades.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" title="Facebook">📘</a>
+                        <a href="#" class="social-link" title="Twitter">🐦</a>
+                        <a href="#" class="social-link" title="Instagram">📷</a>
+                        <a href="#" class="social-link" title="YouTube">📺</a>
+                    </div>
+                    <div class="footer-newsletter">
+                        <h4>Newsletter</h4>
+                        <form class="newsletter-form">
+                            <input type="email" class="newsletter-input" placeholder="Tu email">
+                            <button type="submit" class="newsletter-btn">Suscribir</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="componentes.html">Componentes</a></li>
+                        <li><a href="categorias.html">Categorías</a></li>
+                        <li><a href="configurador.html">Configurador PC</a></li>
+                        <li><a href="compatibilidad.html">Compatibilidad</a></li>
+                        <li><a href="presupuestos.html">Presupuestos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Garantías</a></li>
+                        <li><a href="#">Envíos y Devoluciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>📞 (33) 1234 5678</li>
+                        <li>📧 contacto@buildxpert.com</li>
+                        <li>📍 Ciudad de México</li>
+                        <li>🕒 Lun - Vie: 9:00 - 18:00</li>
+                        <li>🕒 Sábados: 10:00 - 14:00</li>
+                    </ul>
+                    <div class="footer-payment-methods">
+                        <div class="payment-icon">💳</div>
+                        <div class="payment-icon">VISA</div>
+                        <div class="payment-icon">MC</div>
+                        <div class="payment-icon">AMEX</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 BuildXpert. Todos los derechos reservados.</p>
+                    <div class="footer-links">
+                        <a href="#">Aviso de Privacidad</a>
+                        <a href="#">Términos de Uso</a>
+                        <a href="#">Mapa del Sitio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/image-config.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
